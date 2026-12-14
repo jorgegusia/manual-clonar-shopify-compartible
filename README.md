@@ -311,6 +311,18 @@ irían a la cuenta del origen. Buscarlos siempre (`grep -nE "uruscrm|stripe-ops|
 avisar al usuario y preguntar. Si quiere el checkout nativo de Shopify: borrar el `<script src=...uruscrm...>` y el bloque `<script>`
 de `__opsCheckoutBoot`, y verificar que el botón del carrito lleve a `/checkouts/...` de Shopify.
 
+**Productos "regalo" y "suscripción" heredados (aprendido 2026-12-13).** Catálogos copiados de marcas grandes (p. ej. Medicube)
+traen productos internos: **[GIFT]** (regalo que una app agrega a $0; en el clon quedan con precio, en búsqueda y colecciones,
+y se cobran) y **[Subscr.]** (copias más caras para una app de suscripciones), además de copias de apps de regalos a $0
+(`*-sca_clone_freegift`, tag `bogos-gift`) que cualquiera se lleva gratis si la app no está. Al clonar: contarlos y, con OK,
+[GIFT] → UNLISTED (sirven para armar regalos), [Subscr.] y los de $0 → DRAFT. No renombrarlos: casi todos son copias de un producto normal.
+
+**Qué cobra un checkout externo.** No suponerlo: armar un carrito con un descuento puesto (curl o la página `/cart.js`, sin el JS de
+la tienda) y comparar `line_price` con `original_line_price`. **Hurry Payments** usa `line_price`, que ya trae repartidos los
+descuentos de carrito de Shopify: los códigos y descuentos automáticos SÍ llegan. Promo escalonada estándar ("10 OFF desde 30 +
+regalo desde 60"): skill `shopify-oferta-popup`. No subir `layout/theme.liquid` sin bajarlo antes: el usuario puede haber pegado
+ahí el script del checkout desde el admin.
+
 **Tienda en Shop (canal "Shop" ya instalado).** Todo por API salvo la marca:
 1. Publicar en la publicación "Shop" los mismos productos y colecciones que en la tienda online (`publishablePublish`, bulk
    con `bulk_mutation.py`). La publicación se busca con `publications { id name }`.
