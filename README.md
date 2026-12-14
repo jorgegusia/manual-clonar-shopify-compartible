@@ -311,7 +311,7 @@ irían a la cuenta del origen. Buscarlos siempre (`grep -nE "uruscrm|stripe-ops|
 avisar al usuario y preguntar. Si quiere el checkout nativo de Shopify: borrar el `<script src=...uruscrm...>` y el bloque `<script>`
 de `__opsCheckoutBoot`, y verificar que el botón del carrito lleve a `/checkouts/...` de Shopify.
 
-**Productos "regalo" y "suscripción" heredados (aprendido 2026-12-13).** Catálogos copiados de marcas grandes (p. ej. Medicube)
+**Productos "regalo" y "suscripción" heredados (aprendido 2026-12-13).** Catálogos copiados de marcas grandes
 traen productos internos: **[GIFT]** (regalo que una app agrega a $0; en el clon quedan con precio, en búsqueda y colecciones,
 y se cobran) y **[Subscr.]** (copias más caras para una app de suscripciones), además de copias de apps de regalos a $0
 (`*-sca_clone_freegift`, tag `bogos-gift`) que cualquiera se lleva gratis si la app no está. Al clonar: contarlos y, con OK,
