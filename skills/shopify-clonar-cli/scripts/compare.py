@@ -53,6 +53,8 @@ def img_pos(kids, v):
 
 for kind, a, b in (("Product", sys.argv[1], sys.argv[2]), ("Collection", sys.argv[3], sys.argv[4])):
     O, D = load(a, kind), load(b, kind)
+    if kind == "Product":
+        prod_handles = set(O)
     print(f"== {kind}: origen {len(O)} destino {len(D)}")
     print("   faltan en destino:", sorted(set(O) - set(D)))
     print("   sobran en destino:", sorted(set(D) - set(O)))
@@ -78,8 +80,11 @@ for kind, a, b in (("Product", sys.argv[1], sys.argv[2]), ("Collection", sys.arg
             dm = {(x["namespace"], x["key"]): mf_value(x, False) for x in dk if "key" in x}
             chk["metacampos"] = (om, dm)
         else:
-            chk["productos"] = ([x["handle"] for x in ok], [x["handle"] for x in dk])
-            if o.get("ruleSet") and o.get("sortOrder") != "MANUAL":  # automática: el orden lo calcula Shopify
+            # solo hijos que son productos (los metacampos como seo.hidden no tienen handle) y que estén en el export de
+            # productos del origen que se pasó (si se copió un subconjunto, los excluidos no cuentan como faltantes)
+            chk["productos"] = ([x["handle"] for x in ok if "handle" in x and x["handle"] in prod_handles],
+                                [x["handle"] for x in dk if "handle" in x])
+            if o.get("sortOrder") != "MANUAL":  # orden por ventas/fecha/etc.: lo calcula Shopify (manuales o automáticas)
                 chk["productos"] = tuple(sorted(v) for v in chk["productos"])
             chk["reglas"] = (json.dumps(o.get("ruleSet"), sort_keys=True), json.dumps(d.get("ruleSet"), sort_keys=True))
         for k, (x, y) in chk.items():

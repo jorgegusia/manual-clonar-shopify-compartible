@@ -41,7 +41,7 @@ def load(fn):
         if "/Collection/" in o.get("id", ""):
             objs[o["id"]] = o
             kids[o["id"]] = []
-        else:
+        elif "handle" in o:  # producto de la colección (los metacampos como seo.hidden se saltean: cargarlos aparte)
             kids[o["__parentId"]].append(o["handle"])
     return {o["handle"]: (o, kids[i]) for i, o in objs.items()}
 
