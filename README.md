@@ -377,6 +377,13 @@ Pedido típico: "$49.99 en EE.UU. → £49.99 en Reino Unido, sin conversión au
    tienen CAPTURE enseguida) y se envían **comprando la etiqueta de Managed Markets en el admin** (no con transportista propio).
    Ver pedidos: `read_orders` (`risk { recommendation assessments { riskLevel facts } }`, `transactions`).
 
+### 7.z Venta por pedido con seña y ticket de seguimiento (aprendido 2026-12-17)
+- **Seña sin Shopify Payments ni Plus:** variantes `Talle × Pago` ("Pago total" / "Seña 50%"); el precio de la variante Seña es lo que se cobra hoy. Sirve con cualquier pasarela. El saldo va como propiedad de la línea y se ve en carrito y checkout.
+- **Envío: ahora manda el MERCADO.** `deliveryProfileUpdate` responde sin errores pero el checkout sigue mostrando la tarifa vieja ("Standard, 3 a 5 días"). Hay que cambiar `market.delivery.shipping.optionDefinitions` con `marketUpdate` (`scripts/envio_mercado.py`) y verificar en el checkout o en `/cart/shipping_rates.json`.
+- **Ticket de seguimiento:** metaobjeto con estado, pagado y saldo. NO activar sus páginas web (`renderable`/`onlineStore`): Shopify las publica en `sitemap_metaobject_pages_1.xml` y cualquiera puede listar los pedidos. Mostrarlo con la plantilla `search.ticket.json` (`/search?view=ticket&q=CODIGO`) leyendo `metaobjects.ticket[codigo]`.
+- **Crear el ticket solo:** Shopify Flow, "Pedido pagado" → "Send Admin API request" (`metaobjectCreate`). Pendiente de probar con un pedido real.
+- **Tema:** una sección con `link_list` cuyo `default` no sea `main-menu` o `footer` se descarta en silencio al crear el tema; comparar archivos locales y remotos después de subirlo.
+
 ## 8. Publicar (solo con OK del usuario)
 ```bash
 shopify theme publish --store DESTINO.myshopify.com --theme ID --force
