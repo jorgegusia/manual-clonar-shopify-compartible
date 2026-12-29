@@ -368,6 +368,12 @@ Pedido típico: "$49.99 en EE.UU. → £49.99 en Reino Unido, sin conversión au
    `localization.country.iso_code`; formatear con la moneda del visitante (`Shopify.currency.active`). Proteger los `image_url` de
    productos que pueden no estar en el mercado (`{% if x.variants.first.id and x.featured_image %}`) o el JS del carrito se rompe.
    Ocultar fuera de EE.UU. los avisos con "$" o "US shipping". El pop-up de email cambia de código/moneda por país (skill shopify-oferta-popup).
+   **Sin Shopify Payments activo no hay libras** (aprendido 2026-12-29): `marketUpdate` da `MULTIPLE_CURRENCIES_NOT_SUPPORTED` y
+   `priceListCreate` da `CURRENCY_NOT_SUPPORTED`. **Cotización sin carrito:** crear un producto borrador de 10000, leer
+   `contextualPricing(context:{country:GB})` y borrarlo (ej. 7972 → 0,7972): el monto calculado así dio £25.00 exactos en el carrito.
+   **Montos escritos en textos** ("from $50"): en `layout/theme.liquid`, `content_for_layout | replace` solo para GB; el pie va aparte.
+   **Carritos por API sin token** (`/api/VERSION/graphql.json`, `cartCreate` con `discountCodes`): prueban cada código en cada país; con
+   contraseña puesta responde "Online Store channel is locked".
 5. **Probar como cliente de cada país** (POST `/localization` con `country_code`): pop-up, carrito (botón habilitado, moneda, aviso de
    mínimo, descuento), checkout (`/checkouts/.../en-gb` con £ y el código) y que el código de un país NO funcione en el otro.
 6. **Pedidos del mercado con Managed Markets** (aprendido 2026-11-28): llegan **"Autorizado" + "En espera"** y por API dan
