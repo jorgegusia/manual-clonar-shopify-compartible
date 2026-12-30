@@ -390,6 +390,13 @@ Pedido típico: "$49.99 en EE.UU. → £49.99 en Reino Unido, sin conversión au
 - **Crear el ticket solo:** Shopify Flow, "Pedido pagado" → "Send Admin API request" (`metaobjectCreate`). Pendiente de probar con un pedido real.
 - **Tema:** una sección con `link_list` cuyo `default` no sea `main-menu` o `footer` se descarta en silencio al crear el tema; comparar archivos locales y remotos después de subirlo.
 
+### 7.w Resolution Centre y Dispute Center (aprendido 2026-12-29)
+Dos páginas de atención: una de tickets sin cuenta y otra de disputas para clientes con pedido.
+- **Formularios heredados:** antes de publicar un clon, buscar `formspree`, `workers.dev`, `/apps/` y `action="http` en tema y páginas: los datos de los clientes pueden estar yendo a otra tienda. Se reemplazan por el formulario de contacto nativo (`form_type=contact`), que llega al email de la tienda.
+- **Disputas:** exigen sesión y pedido; el plazo se cuenta desde la compra, así que tiene que cubrir la entrega más los días de devolución de la política.
+- **Página de reembolsos vieja que depende de una app:** ocultarla (no borrarla) y redirigir su link, con OK del usuario.
+- El envío real lo prueba el usuario: el captcha de Shopify frena al navegador automático.
+
 ## 8. Publicar (solo con OK del usuario)
 ```bash
 shopify theme publish --store DESTINO.myshopify.com --theme ID --force
@@ -489,6 +496,7 @@ Confirmar con `theme list` (rol `live`) y con `Shopify.theme = {..."role":"main"
   - Comparar el texto visible con la vista previa (cookies) y revisar mercados.
   - Permisos `read_locations` y `read_markets`.
 - **v4.6 (sexto clon, con ofertas y checkout externo):** checkout externo del origen se saca del clon (preguntar), reutilizar `store auth` vigente, reintentar login del CLI ante cortes de red, ofertas con copias `-offer` viajan solas (el snippet usa handles), reemplazos de datos legales con un script por cliente, idioma principal y pagos del destino.
+- **v4.8 (clon con dos mercados):** formularios heredados pasados al contacto nativo de Shopify (§7.w) y **botón flotante** de regalo que reabre el pop-up, con monto y moneda por país, escondido con el menú o los filtros abiertos.
 - **v4.7 (tienda armada desde una copia guardada):** clon desde el respaldo con el origen inhabilitado, copias ocultas sacadas de las colecciones heredadas, revisión sin chocar con el límite 429, menús después de las colecciones, botón flotante abajo en computadora para no tapar el banner.
 - **v4.5 (tienda desde cero, sin origen):** análisis de referencias no Shopify + Instagram, tema Dawn limpio con secciones propias, fotos de ejemplo con Nano Banana subidas a Files y reutilizadas en `productSet` con `files: [{id}]`, colecciones automáticas por etiqueta, revisión con contraseña e idioma principal en inglés.
 - **v4.4 (repetición del quinto clon):** `bulk_mutation.py` (2.646 productos al primer intento, sin duplicados). Un clon repetido del mismo origen reutiliza `tema-destino/` y los scripts; solo hace falta autorizar el destino.
