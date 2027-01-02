@@ -397,6 +397,15 @@ Dos páginas de atención: una de tickets sin cuenta y otra de disputas para cli
 - **Página de reembolsos vieja que depende de una app:** ocultarla (no borrarla) y redirigir su link, con OK del usuario.
 - El envío real lo prueba el usuario: el captcha de Shopify frena al navegador automático.
 
+### 7.v Réplica de una tienda ajena sin acceso, para un producto físico (aprendido en enero de 2027)
+- **Qué se copia:** orden y función de las secciones, distribución, paleta y letra equivalentes, mecánica de packs y ángulos de venta. **Qué no:** marca, logo, fotos, videos, reseñas, cifras ni textos literales. En cada hueco va un cartel "FOTO n" del mismo tamaño, y un `QUE-CAMBIAR.md` sección por sección con la captura de la referencia al lado.
+- **Packs sin app:** un producto con variantes + un descuento automático por cantidad (uno desde 3, otro desde 5) que no se combinan entre sí. Descuento = precio × cantidad − precio del pack. Si el tema también muestra el precio del pack, hay que cambiar los dos lados.
+- **Cómo cobra la referencia:** agregar el pack a su carrito y leer `/cart.js` → `discount_application`. No hace falta llegar a su checkout.
+- **Envío:** el checkout usa la tarifa del **mercado**; una tienda nueva puede traer una en otra moneda.
+- **Probar el checkout con un script:** ocultar el aviso de cookies y la barra de vista previa, que tapan el botón; y esperar el total final, porque antes aparece el precio tachado y parece que falta el descuento.
+- **Nombre de la tienda:** sale en el checkout y en los emails. Nunca el de la marca de referencia.
+- **Cosmética y alimentos:** pedir los papeles del país antes de vender; no prometer curas.
+
 ## 8. Publicar (solo con OK del usuario)
 ```bash
 shopify theme publish --store DESTINO.myshopify.com --theme ID --force
@@ -496,6 +505,7 @@ Confirmar con `theme list` (rol `live`) y con `Shopify.theme = {..."role":"main"
   - Comparar el texto visible con la vista previa (cookies) y revisar mercados.
   - Permisos `read_locations` y `read_markets`.
 - **v4.6 (sexto clon, con ofertas y checkout externo):** checkout externo del origen se saca del clon (preguntar), reutilizar `store auth` vigente, reintentar login del CLI ante cortes de red, ofertas con copias `-offer` viajan solas (el snippet usa handles), reemplazos de datos legales con un script por cliente, idioma principal y pagos del destino.
+- **v4.9 (réplica sin acceso, producto físico):** packs con descuentos automáticos, carteles "FOTO n", `QUE-CAMBIAR.md` y prueba de checkout por script (§7.v).
 - **v4.8 (clon con dos mercados):** formularios heredados pasados al contacto nativo de Shopify (§7.w) y **botón flotante** de regalo que reabre el pop-up, con monto y moneda por país, escondido con el menú o los filtros abiertos.
 - **v4.7 (tienda armada desde una copia guardada):** clon desde el respaldo con el origen inhabilitado, copias ocultas sacadas de las colecciones heredadas, revisión sin chocar con el límite 429, menús después de las colecciones, botón flotante abajo en computadora para no tapar el banner.
 - **v4.5 (tienda desde cero, sin origen):** análisis de referencias no Shopify + Instagram, tema Dawn limpio con secciones propias, fotos de ejemplo con Nano Banana subidas a Files y reutilizadas en `productSet` con `files: [{id}]`, colecciones automáticas por etiqueta, revisión con contraseña e idioma principal en inglés.
