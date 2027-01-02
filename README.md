@@ -414,6 +414,12 @@ Confirmar con `theme list` (rol `live`) y con `Shopify.theme = {..."role":"main"
 
 **Checklist del usuario:** home completa (videos, banners), 2 fichas de producto (metacampos e imágenes de detalle), menú y footer, páginas, políticas y una compra de prueba.
 
+**Conectar un dominio comprado afuera (probado el 2027-01-02 con Hostinger):** la API y la CLI de Shopify **no pueden agregar dominios** (solo leerlos). Orden que funciona:
+1. En el proveedor: registro A `@` → `23.227.38.65` y CNAME `www` → `shops.myshopify.com` (Hostinger lo hace solo en DNS → Configuración rápida → Shopify). Borra lo que hubiera en esos dos registros: mirar antes qué hay.
+2. En Shopify → Configuración → Dominios → Conectar dominio existente, lo hace el usuario. Puede pedir un TXT `shopify_verification`: cargarlo en el proveedor, comprobarlo con `dig TXT shopify_verification.DOMINIO` y recién ahí tocar "Actualicé los registros DNS". Ojo con la letra O y el cero en las capturas.
+3. Comprobar con `{shop{primaryDomain{host} domains{host sslEnabled}}}`. Shopify lo deja como principal enseguida, **aunque el certificado todavía no exista**, y `.myshopify.com` ya redirige ahí: la tienda no abre hasta que sale. `sslEnabled: true` no alcanza como prueba; probar `https://` de verdad. Conviene conectarlo sin anuncios corriendo.
+4. Un dominio nuevo no trae email. Si trae SPF `-all` y DMARC `reject`, hay que cambiarlos antes de mandar correos desde él.
+
 **Fuera de alcance (lo revisa el usuario):** nombre de la tienda, dominio, pagos, envíos y zonas, impuestos, Markets, apps y su configuración, notificaciones por email, idiomas, ubicaciones de inventario, clientes y pedidos (no se clonan).
 
 ---
